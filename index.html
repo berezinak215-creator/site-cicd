@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AZURE — уютный отель на берегу Индийского океана. Идеальное место для пар и соло-путешественников. Забронируйте номер с видом на океан.">
+    <title>AZURE — отель на берегу Индийского океана</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ① ШАПКА / НАВИГАЦИЯ -->
+    <header class="site-header">
+        <div class="container">
+            <div class="nav-wrap">
+                <a href="#home" class="logo">
+                    <span class="logo-mark">🌊</span> AZURE
+                </a>
+                
+                <nav aria-label="Главное меню">
+                    <ul class="nav-links">
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#rooms">Номера</a></li>
+                        <li><a href="#amenities">Услуги</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <button type="button" class="btn btn-primary header-cta" data-book>Забронировать</button>
+
+                <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <!-- Мобильное меню -->
+            <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню">
+                <a href="#about">О нас</a>
+                <a href="#rooms">Номера</a>
+                <a href="#amenities">Услуги</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#contacts">Контакты</a>
+                <button type="button" class="btn btn-primary" data-book style="margin-top: 0.5rem;">Забронировать</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ② HERO -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <span class="eyebrow">Добро пожаловать в AZURE</span>
+                    <h1>Твой личный <span>океан</span> спокойствия</h1>
+                    <p class="hero-lead">Уютный отель на берегу Индийского океана. Идеальное место для романтического побега или вдохновляющего соло-путешествия.</p>
+                    
+                    <div class="hero-actions">
+                        <a href="#rooms" class="btn btn-gold">Выбрать номер</a>
+                        <a href="#about" class="btn btn-ghost">Узнать больше</a>
+                    </div>
+
+                    <!-- Мини-форма бронирования -->
+                    <form class="booking-form" id="quick-booking">
+                        <label>
+                            Заезд
+                            <input type="date" name="checkin" required aria-label="Дата заезда">
+                        </label>
+                        <label>
+                            Выезд
+                            <input type="date" name="checkout" required aria-label="Дата выезда">
+                        </label>
+                        <label>
+                            Гости
+                            <select name="guests" required aria-label="Количество гостей">
+                                <option value="" disabled selected>Выберите</option>
+                                <option value="1">1 гость</option>
+                                <option value="2">2 гостя</option>
+                                <option value="3">3 гостя</option>
+                                <option value="4">4 гостя</option>
+                            </select>
+                        </label>
+                        <div class="field-full">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Забронировать</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-card">
+                        <img src="images/hotel.jpg" alt="Отель AZURE на берегу Индийского океана" loading="eager">
+                        <div class="hero-badge">⭐ 4.9 / 5</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ③ ОБ ОТЕЛЕ -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+                <div class="about-copy reveal">
+                    <span class="eyebrow">О компании</span>
+                    <h2>Где время течёт как океан</h2>
+                    <p>AZURE — это 24 уникальных номера, каждый с панорамным видом на бескрайний Индийский океан. Мы создали пространство, где шум прибоя заменяет будильник, а соленый бриз становится частью вашего утра.</p>
+                    <p>Наш отель идеально подходит для пар, ищущих романтики, и для соло-путешественников, желающих найти гармонию и новых друзей. Никаких толп туристов — только вы, океан и горизонт.</p>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Уникальных номера</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Лет на берегу</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">4.9</span>
+                            <span class="stat-label">Рейтинг гостей</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual reveal">
+                    <img src="images/hotel2.jpg" alt="Территория отеля AZURE у океана" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ④ НОМЕРА -->
+        <section class="section rooms" id="rooms">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Наши номера</span>
+                    <h2>Выберите свой горизонт</h2>
+                    <p>Каждый номер спроектирован так, чтобы вы просыпались с видом на воду и засыпали под шум волн.</p>
+                </div>
+
+                <div class="rooms-grid">
+                    <!-- Номер 1 -->
+                    <div class="room-card reveal">
+                        <div class="room-visual">
+                            <img src="images/room1.jpg" alt="Номер «Бриз» с видом на сад" loading="lazy">
+                            <span class="room-tag">Стандарт</span>
+                        </div>
+                        <div class="room-body">
+                            <h3>Бриз</h3>
+                            <p>Уютный номер с видом на сад. Идеален для одного путешественника или пары.</p>
+                            <div class="room-footer">
+                                <div class="price">От 70 $ <small>за ночь</small></div>
+                                <button type="button" class="btn btn-ghost" data-book data-room="Бриз">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Номер 2 -->
+                    <div class="room-card reveal">
+                        <div class="room-visual">
+                            <img src="images/room2.jpg" alt="Номер «Океан» с террасой и видом на закат" loading="lazy">
+                            <span class="room-tag">Делюкс</span>
+                        </div>
+                        <div class="room-body">
+                            <h3>Океан</h3>
+                            <p>Просторный номер с террасой и прямым видом на закат над водой.</p>
+                            <div class="room-footer">
+                                <div class="price">От 120 $ <small>за ночь</small></div>
+                                <button type="button" class="btn btn-ghost" data-book data-room="Океан">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Номер 3 -->
+                    <div class="room-card reveal">
+                        <div class="room-visual">
+                            <img src="images/room3.jpg" alt="Двухуровневый люкс «Романтика»" loading="lazy">
+                            <span class="room-tag">Люкс</span>
+                        </div>
+                        <div class="room-body">
+                            <h3>Романтика</h3>
+                            <p>Двухуровневый люкс для двоих: джакузи, приватный выход к пляжу.</p>
+                            <div class="room-footer">
+                                <div class="price">От 200 $ <small>за ночь</small></div>
+                                <button type="button" class="btn btn-ghost" data-book data-room="Романтика">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Номер 4 -->
+                    <div class="room-card reveal">
+                        <div class="room-visual">
+                            <img src="images/room4.jpg" alt="Бунгало «Дзен» в окружении пальм" loading="lazy">
+                            <span class="room-tag">Эко</span>
+                        </div>
+                        <div class="room-body">
+                            <h3>Дзен</h3>
+                            <p>Отдельное бунгало на сваях в окружении пальм. Для тех, кто ищет тишину.</p>
+                            <div class="room-footer">
+                                <div class="price">От 155 $ <small>за ночь</small></div>
+                                <button type="button" class="btn btn-ghost" data-book data-room="Дзен">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑤ УСЛУГИ -->
+        <section class="section amenities" id="amenities">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Удобства</span>
+                    <h2>Всё для вашего комфорта</h2>
+                    <p>Мы продумали каждую мелочь, чтобы ваш отдых был беззаботным.</p>
+                </div>
+
+                <div class="amenities-grid">
+                    <div class="amenity reveal">
+                        <div class="amenity-icon">🌊</div>
+                        <div class="amenity-name">Собственный пляж</div>
+                    </div>
+                    <div class="amenity reveal">
+                        <div class="amenity-icon">🍳</div>
+                        <div class="amenity-name">Завтрак включён</div>
+                    </div>
+                    <div class="amenity reveal">
+                        <div class="amenity-icon">🧖‍♀️</div>
+                        <div class="amenity-name">Спа и массаж</div>
+                    </div>
+                    <div class="amenity reveal">
+                        <div class="amenity-icon">🍹</div>
+                        <div class="amenity-name">Бар у бассейна</div>
+                    </div>
+                    <div class="amenity reveal">
+                        <div class="amenity-icon">🚲</div>
+                        <div class="amenity-name">Аренда велосипедов</div>
+                    </div>
+                    <div class="amenity reveal">
+                        <div class="amenity-icon">📶</div>
+                        <div class="amenity-name">Быстрый Wi-Fi</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑥ АКЦИИ -->
+        <section class="section promos" id="promos">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Спецпредложения</span>
+                    <h2>Выгодные акции</h2>
+                    <p>Сделайте свой отдых ещё приятнее с нашими текущими предложениями.</p>
+                </div>
+
+                <div class="promos-grid">
+                    <div class="promo-card reveal">
+                        <span class="promo-badge">Скидка 20%</span>
+                        <h3>Раннее бронирование</h3>
+                        <p>Забронируйте номер за 45 дней до заезда и получите скидку 20% на всё проживание.</p>
+                        <button type="button" class="btn btn-ghost" data-book style="margin-top: var(--space-2);">Забронировать</button>
+                    </div>
+                    <div class="promo-card reveal">
+                        <span class="promo-badge">Для двоих</span>
+                        <h3>Романтический уикенд</h3>
+                        <p>2 ночи, завтрак в номер, ужин на пляже при свечах и поздний выезд — всё включено.</p>
+                        <button type="button" class="btn btn-ghost" data-book style="margin-top: var(--space-2);">Забронировать</button>
+                    </div>
+                    <div class="promo-card reveal">
+                        <span class="promo-badge">Скидка 15%</span>
+                        <h3>Соло-путешественник</h3>
+                        <p>Скидка 15% на проживание от 3 ночей для одного гостя. Плюс приветственный коктейль.</p>
+                        <button type="button" class="btn btn-ghost" data-book style="margin-top: var(--space-2);">Забронировать</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑦ ОТЗЫВЫ -->
+        <section class="section reviews" id="reviews">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Отзывы</span>
+                    <h2>Что говорят гости</h2>
+                    <p>Нам доверяют самое ценное — время и впечатления.</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card reveal">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Идеальное место, чтобы сбежать от суеты. Просыпаться под шум океана — бесценно. Персонал очень внимательный, а вид из номера просто нереальный!»</p>
+                        <div class="review-author">
+                            <div class="avatar">А</div>
+                            <div>
+                                <div class="author-name">Анна и Михаил</div>
+                                <div class="author-meta">Пара, Москва</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card reveal">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Путешествовал один, искал тишины. Нашёл гораздо больше: уютное бунгало, интересных собеседников в баре и лучший закат в моей жизни. Обязательно вернусь.»</p>
+                        <div class="review-author">
+                            <div class="avatar">Д</div>
+                            <div>
+                                <div class="author-name">Дмитрий</div>
+                                <div class="author-meta">Соло-путешественник</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card reveal">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">«Провели здесь медовый месяц. Приватный пляж, ужины на песке — всё на высшем уровне. Океан прямо за порогом, а сервис как в лучших отелях мира.»</p>
+                        <div class="review-author">
+                            <div class="avatar">Е</div>
+                            <div>
+                                <div class="author-name">Елена и Сергей</div>
+                                <div class="author-meta">Молодожёны</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑧ КОНТАКТЫ -->
+        <section class="section contacts" id="contacts">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Контакты</span>
+                    <h2>Мы всегда на связи</h2>
+                    <p>Свяжитесь с нами любым удобным способом или забронируйте номер онлайн.</p>
+                </div>
+
+                <div class="contacts-grid">
+                    <div class="contact-list reveal">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>Адрес</strong>
+                                <span>Приморское шоссе, 45 (15 минут от города)</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <strong>Телефон</strong>
+                                <a href="tel:+79999876543">+7 (999) 987-65-43</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <strong>Email</strong>
+                                <a href="mailto:stay@azure-hotel.ru">stay@azure-hotel.ru</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">⏰</div>
+                            <div>
+                                <strong>Режим работы</strong>
+                                <span>Ресепшн: круглосуточно</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-placeholder reveal">
+                        <div class="map-pin">📍</div>
+                    </div>
+                </div>
+
+                <div class="contacts-cta reveal">
+                    <p>Готовы к незабываемому отдыху?</p>
+                    <button type="button" class="btn btn-gold" data-book style="padding: 1rem 2.5rem; font-size: 1.1rem;">Забронировать номер</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ⑨ ФУТЕР -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <span class="logo-mark">🌊</span> AZURE
+                    </a>
+                    <p>Уютный отель на берегу Индийского океана. Место, где время замедляется, а горизонт становится ближе.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#rooms">Номера</a></li>
+                        <li><a href="#amenities">Услуги</a></li>
+                        <li><a href="#promos">Акции</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="socials">
+                        <a href="#" aria-label="Telegram">✈️</a>
+                        <a href="#" aria-label="VK">🔵</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2025 AZURE Hotel. Все права защищены.</span>
+                <a href="#" style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">Политика конфиденциальности</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ -->
+    <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" data-close aria-label="Закрыть">✕</button>
+            <h3 id="booking-title">Бронирование номера</h3>
+            <p class="modal-sub">Заполните форму — мы свяжемся с вами для подтверждения брони.</p>
+            <form class="modal-form" id="booking-form" novalidate>
+                <label>
+                    Заезд
+                    <input type="date" name="checkin" id="booking-checkin" required>
+                </label>
+                <label>
+                    Выезд
+                    <input type="date" name="checkout" id="booking-checkout" required>
+                </label>
+                <label>
+                    Гости
+                    <select name="guests" id="booking-guests" required>
+                        <option value="" disabled selected>Выберите</option>
+                        <option value="1">1 гость</option>
+                        <option value="2">2 гостя</option>
+                        <option value="3">3 гостя</option>
+                        <option value="4">4 гостя</option>
+                    </select>
+                </label>
+                <label>
+                    Номер
+                    <select name="room" id="booking-room" required>
+                        <option value="" disabled selected>Выберите</option>
+                        <option value="Бриз">Бриз — от 70 $</option>
+                        <option value="Океан">Океан — от 120 $</option>
+                        <option value="Романтика">Романтика — от 200 $</option>
+                        <option value="Дзен">Дзен — от 155 $</option>
+                    </select>
+                </label>
+                <label class="field-full">
+                    Имя
+                    <input type="text" name="name" required autocomplete="name" placeholder="Как к вам обращаться">
+                </label>
+                <label class="field-full">
+                    Телефон
+                    <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 (___) ___-__-__">
+                </label>
+                <label class="consent field-full">
+                    <input type="checkbox" name="consent" id="booking-consent" required>
+                    <span>Я согласен(на) на обработку персональных данных и принимаю <a href="#" onclick="return false;">политику конфиденциальности</a>.</span>
+                </label>
+                <div class="field-full">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            /* ===== Бургер-меню (открытие / закрытие) ===== */
+            var burger = document.getElementById('burger');
+            var mobileMenu = document.getElementById('mobile-menu');
+
+            function closeMenu() {
+                if (!mobileMenu || !burger) return;
+                mobileMenu.classList.remove('is-open');
+                burger.classList.remove('is-active');
+                burger.setAttribute('aria-expanded', 'false');
+            }
+
+            if (burger && mobileMenu) {
+                burger.addEventListener('click', function () {
+                    var isOpen = mobileMenu.classList.toggle('is-open');
+                    burger.classList.toggle('is-active', isOpen);
+                    burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+                mobileMenu.querySelectorAll('a, button').forEach(function (el) {
+                    el.addEventListener('click', closeMenu);
+                });
+            }
+
+            /* ===== Модальное окно бронирования ===== */
+            var modal = document.getElementById('booking-modal');
+            var bookingForm = document.getElementById('booking-form');
+            var roomSelect = document.getElementById('booking-room');
+            var lastFocused = null;
+
+            function openModal(room) {
+                if (!modal) return;
+                if (room && roomSelect) { roomSelect.value = room; }
+                lastFocused = document.activeElement;
+                modal.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+                var firstField = modal.querySelector('input, select, button');
+                if (firstField) { firstField.focus(); }
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.classList.remove('is-open');
+                document.body.style.overflow = '';
+                if (lastFocused) { lastFocused.focus(); }
+            }
+
+            document.querySelectorAll('[data-book]').forEach(function (el) {
+                el.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openModal(el.getAttribute('data-room') || '');
+                });
+            });
+
+            if (modal) {
+                modal.querySelectorAll('[data-close]').forEach(function (el) {
+                    el.addEventListener('click', closeModal);
+                });
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) { closeModal(); }
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                closeMenu();
+                if (modal && modal.classList.contains('is-open')) { closeModal(); }
+            });
+
+            /* Быстрая форма в hero → открыть модальное окно с подстановкой данных */
+            var quickForm = document.getElementById('quick-booking');
+            if (quickForm) {
+                quickForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var map = {
+                        checkin: 'booking-checkin',
+                        checkout: 'booking-checkout',
+                        guests: 'booking-guests'
+                    };
+                    Object.keys(map).forEach(function (key) {
+                        var src = quickForm.querySelector('[name="' + key + '"]');
+                        var dst = document.getElementById(map[key]);
+                        if (src && dst && src.value) { dst.value = src.value; }
+                    });
+                    openModal();
+                });
+            }
+
+            /* Отправка формы бронирования */
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!bookingForm.checkValidity()) {
+                        bookingForm.reportValidity();
+                        return;
+                    }
+                    alert('Спасибо! Заявка на бронирование отправлена. Мы свяжемся с вами для подтверждения.');
+                    bookingForm.reset();
+                    closeModal();
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>
